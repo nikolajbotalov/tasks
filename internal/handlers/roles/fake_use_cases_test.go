@@ -10,12 +10,16 @@ import (
 
 type fakeUseCases struct {
 	updateErr error
+	getAllErr error
 
 	updateCalls int
+	getAllCalls int
 
 	gotTargetID uuid.UUID
 	gotCallerID uuid.UUID
 	gotRole     string
+
+	roles domain.GetUserRolesResponse
 }
 
 var _ rolesUC.UseCases = (*fakeUseCases)(nil)
@@ -35,5 +39,7 @@ func (f *fakeUseCases) UpdateUserRole(
 }
 
 func (f *fakeUseCases) GetAllUsersRoles(ctx context.Context) (domain.GetUserRolesResponse, error) {
-	panic("unexpected call: GetAllUsersRoles")
+	f.getAllCalls++
+
+	return f.roles, f.getAllErr
 }
