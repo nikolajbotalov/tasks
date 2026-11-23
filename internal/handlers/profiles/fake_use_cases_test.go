@@ -10,14 +10,19 @@ import (
 
 type fakeUseCases struct {
 	updateErr error
+	getErr    error
 
 	updateCalls int
+	getCalls    int
 
 	gotUsername  *string
 	gotFirstname *string
 	gotLastname  *string
 	gotUserID    uuid.UUID
 	gotCallerID  uuid.UUID
+
+	gotGetUserID uuid.UUID
+	profile      domain.Profile
 }
 
 var _ profilesUC.UseCases = (*fakeUseCases)(nil)
@@ -38,6 +43,10 @@ func (f *fakeUseCases) UpdateProfile(
 	return f.updateErr
 }
 
-func (f *fakeUseCases) GetProfileByUserID(context.Context, uuid.UUID) (domain.Profile, error) {
-	panic("implement later")
+func (f *fakeUseCases) GetProfileByUserID(ctx context.Context, userID uuid.UUID) (domain.Profile, error) {
+	f.getCalls++
+
+	f.gotGetUserID = userID
+
+	return f.profile, f.getErr
 }
