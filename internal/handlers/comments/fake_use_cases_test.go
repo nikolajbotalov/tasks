@@ -9,15 +9,22 @@ import (
 )
 
 type fakeUseCases struct {
-	createErr error
+	createErr  error
+	getListErr error
 
-	createCalls int
+	createCalls  int
+	getListCalls int
 
 	gotTaskID   uuid.UUID
 	gotAuthorID uuid.UUID
 	gotText     string
 
-	comment domain.TaskComment
+	gotListTaskID uuid.UUID
+	gotListPage   int
+	gotListLimit  int
+
+	comment          domain.TaskComment
+	commentsResponse domain.GetTaskCommentsResponse
 }
 
 var _ commentsUC.UseCases = (*fakeUseCases)(nil)
@@ -41,5 +48,11 @@ func (f *fakeUseCases) GetCommentList(
 	taskID uuid.UUID,
 	page, limit int,
 ) (domain.GetTaskCommentsResponse, error) {
-	panic("unexpected call: GetCommentList")
+	f.getListCalls++
+
+	f.gotListTaskID = taskID
+	f.gotListPage = page
+	f.gotListLimit = limit
+
+	return f.commentsResponse, f.getListErr
 }
