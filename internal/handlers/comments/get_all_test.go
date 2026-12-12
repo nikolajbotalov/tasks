@@ -105,6 +105,8 @@ func TestGetAllTaskComments(t *testing.T) {
 			wantStatus: http.StatusInternalServerError,
 			wantError:  response.Internal,
 			wantUCCall: true,
+			wantPage:   1,
+			wantLimit:  10,
 		},
 		{
 			name:       "rejects non numeric page",
